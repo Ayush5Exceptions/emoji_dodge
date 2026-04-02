@@ -56,3 +56,9 @@ The level counter in game screen is not updating in every 15 sec it should incre
 ```
 You can animate the background also the colourfull circles can move a bit more currently they are moving verl less or slowly
 ```
+
+6.
+```
+[tools.md](tools.md) update tools.md with details - 
+AI tool used CodeX with model GPT-5.3-Codex
+```
