@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -19,8 +20,8 @@ class _AnimatedGradientBackgroundState extends State<AnimatedGradientBackground>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 8),
-    )..repeat(reverse: true);
+      duration: const Duration(seconds: 6),
+    )..repeat();
   }
 
   @override
@@ -34,17 +35,21 @@ class _AnimatedGradientBackgroundState extends State<AnimatedGradientBackground>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
-        final t = Curves.easeInOut.transform(_controller.value);
+        final t = _controller.value;
+        final gradientT = (math.sin((t * 2 * math.pi) - (math.pi / 2)) + 1) / 2;
+        final wave1 = math.sin(t * 2 * math.pi);
+        final wave2 = math.cos((t * 2 * math.pi * 0.9) + 1.1);
+        final wave3 = math.sin((t * 2 * math.pi * 1.35) + 2.4);
 
         final topColor = Color.lerp(
           const Color(0xFF071124),
           const Color(0xFF1C1045),
-          t,
+          gradientT,
         )!;
         final bottomColor = Color.lerp(
           const Color(0xFF102B45),
           const Color(0xFF13302D),
-          t,
+          gradientT,
         )!;
 
         return Stack(
@@ -60,19 +65,27 @@ class _AnimatedGradientBackgroundState extends State<AnimatedGradientBackground>
               ),
             ),
             Positioned(
-              top: -120 + (40 * t),
-              left: -40,
+              top: -150 + (110 * wave1),
+              left: -80 + (135 * wave2),
               child: _GlowOrb(
-                color: Colors.cyanAccent.withValues(alpha: 0.25),
+                color: const Color(0xFF58F4FF).withValues(alpha: 0.24),
+                size: 300,
+              ),
+            ),
+            Positioned(
+              bottom: -150 + (95 * wave2),
+              right: -70 + (120 * wave3),
+              child: _GlowOrb(
+                color: const Color(0xFFFF5DBA).withValues(alpha: 0.2),
                 size: 260,
               ),
             ),
             Positioned(
-              bottom: -100 + (30 * (1 - t)),
-              right: -20,
+              top: (MediaQuery.sizeOf(context).height * 0.38) + (80 * wave3),
+              left: -120 + (165 * wave1),
               child: _GlowOrb(
-                color: Colors.pinkAccent.withValues(alpha: 0.18),
-                size: 220,
+                color: const Color(0xFF6DFEAA).withValues(alpha: 0.15),
+                size: 240,
               ),
             ),
           ],
@@ -92,7 +105,7 @@ class _GlowOrb extends StatelessWidget {
   Widget build(BuildContext context) {
     return ClipOval(
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        filter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
         child: Container(
           width: size,
           height: size,

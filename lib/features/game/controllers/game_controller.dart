@@ -15,7 +15,8 @@ class GameController extends GetxController {
   static const Duration _frameDuration = Duration(milliseconds: 16);
   static const Duration _baseSpawnDuration = Duration(milliseconds: 750);
   static const Duration _scoreDuration = Duration(seconds: 2);
-  static const Duration _difficultyDuration = Duration(seconds: 30);
+  static const Duration _difficultyDuration = Duration(seconds: 15);
+  static const Duration _difficultyTickDuration = Duration(seconds: 1);
   static const int _minSpawnMilliseconds = 250;
   static const int _spawnReductionPerLevel = 90;
 
@@ -49,6 +50,7 @@ class GameController extends GetxController {
   bool _isRunning = false;
   bool _hasInitializedArena = false;
   int _emojiIdCounter = 0;
+  int _elapsedGameSeconds = 0;
   Duration _activeSpawnDuration = _baseSpawnDuration;
 
   double _playerCenterX = 0;
@@ -121,6 +123,7 @@ class GameController extends GetxController {
     difficultyLevel.value = 1;
     isGameOver.value = false;
     _activeSpawnDuration = _baseSpawnDuration;
+    _elapsedGameSeconds = 0;
     _fallingEmojis.clear();
     _playerCenterX = _arenaSize.width / 2;
     bestScore.value = _scoreStorageService.readHighScore();
@@ -140,8 +143,8 @@ class GameController extends GetxController {
         score.value += 1;
       }
     });
-    _difficultyTimer = Timer.periodic(_difficultyDuration, (_) {
-      _increaseDifficulty();
+    _difficultyTimer = Timer.periodic(_difficultyTickDuration, (_) {
+      _onDifficultyTick();
     });
   }
 
@@ -288,6 +291,17 @@ class GameController extends GetxController {
     _spawnEmoji();
     if (difficultyLevel.value.isEven) {
       _spawnEmoji();
+    }
+  }
+
+  void _onDifficultyTick() {
+    if (!_isRunning) {
+      return;
+    }
+
+    _elapsedGameSeconds += 1;
+    if (_elapsedGameSeconds % _difficultyDuration.inSeconds == 0) {
+      _increaseDifficulty();
     }
   }
 }

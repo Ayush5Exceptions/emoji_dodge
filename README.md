@@ -13,7 +13,7 @@ If any falling emoji collides with the player, the run ends with **Game Over**.
 - Continuous falling emoji hazard generation
 - Real-time score tracking (`+1 every 2 seconds`)
 - Persistent high score with local storage (`GetStorage`)
-- Progressive difficulty increase every 30 seconds
+- Progressive difficulty increase every 15 seconds
 - Game-over overlay with restart and back-to-home actions
 - Modern animated UI with reusable widgets
 

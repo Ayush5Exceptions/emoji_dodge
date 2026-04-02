@@ -41,3 +41,18 @@ Great now lets have some new things -
 
 Do not go for test cases for now just development
 ```
+
+3.
+```
+Increase difficulty after 15 sec instead of 30 sec
+```
+
+4.
+```
+The level counter in game screen is not updating in every 15 sec it should increase difficulty and update level like 1 to 2
+```
+
+5.
+```
+You can animate the background also the colourfull circles can move a bit more currently they are moving verl less or slowly
+```
